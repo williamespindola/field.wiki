@@ -2,7 +2,7 @@ This documentation still in development
 
 Today we use [Respect\Relational](http://respect.li/Relational) as ORM, put we can suporte others like Doctrine or Propel
 
-### instance
+### Instance
 ```php
 use WilliamEspindola\Field\Storage\ORM\RespectRelational;
 use WilliamEspindola\Field\Repository\FieldRepository;
