@@ -11,8 +11,8 @@ $relational = new RespectRelational(/* mapper instance for the time */);
 $repository = new FieldRepository($relational);
 
 ```
-
 ### Saving
+To create or update 
 ```php
 use WilliamEspindola\Field\Entity\Field;
 
@@ -23,4 +23,14 @@ $field->setType('text');
 $field->setLabel('Field Name');
 
 $repository-save($field);
+```
+### Finding
+The criteria use Respect\Relational Convention in this case
+#### Find one
+```php
+$repository->findOne(['id' => 1]);
+```
+#### Find by
+```php
+$repository->findBy(['name LIKE' => 'William']);
 ```
