@@ -9,9 +9,29 @@ php vendor/bin/field init
 ```
 
 ## Create
+With the create command you can create Fields and Collections.
 
 ```bash
-php vendor/bin/field create [name] [type] [label]
+Usage:
+  create [options] [--] <Field|Collection> <name> <label> [<type>] [<collection>]
+
+Arguments:
+  Field|Collection                   Field or Collection
+  name                               The name is the identify of our Field or your Collection
+  label                              The Label for the presentation of your Field or Collection
+  type                               The type of field (only field has types)
+  collection                         The collection name of field new field
 ```
 
-This will create a field on database, you can fetch this using the [Repository](https://github.com/williamespindola/field/wiki/Repository) or [Services](https://github.com/williamespindola/field/wiki/Services)
+Some examples!  
+
+creating a Field
+
+```bash
+	create Field keywords text Keywords header 
+```
+creating a Collection
+
+```bash
+	create Collection header Header
+```
