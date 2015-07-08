@@ -1,4 +1,4 @@
-This documentation still in development
+This documentation still in development. Must be inproved and revised!
 
 Today we use [Respect\Relational](http://respect.li/Relational) as ORM, put we can suporte others like Doctrine or Propel
 
