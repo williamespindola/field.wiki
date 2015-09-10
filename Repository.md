@@ -33,7 +33,7 @@ $repository-save($field);
 The criteria use Respect\Relational Convention in this case
 #### Find one
 ```php
-$repository->findBy(1);
+$repository->find(1); // by id
 ```
 #### Find by
 ```php
