@@ -1,14 +1,15 @@
-This documentation still in development. Must be inproved and revised!
-
-Today we use [Respect\Relational](http://respect.li/Relational) as ORM, put we can suporte others like Doctrine or Propel
+Today you can use [respect\relational](http://respect.li/Relational) or [doctrine/orm](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/index.html) as ORM. Just add on your composer.json the ORM that work for you.
+See the [composer.json](https://github.com/williamespindola/field/blob/master/composer.json#L29-L32) file to check the compatible versions
 
 ### Instance
 ```php
-use WilliamEspindola\Field\Storage\ORM\RespectRelational;
+use WilliamEspindola\Field\Storage\ORM\RespectRelational; // for relational
+use WilliamEspindola\Field\Storage\ORM\Doctrine; // for doctrine
+
 use WilliamEspindola\Field\Repository\FieldRepository;
 
-$relational = new RespectRelational(/* mapper instance for the time */);
-$repository = new FieldRepository($relational);
+$storage = new RespectRelational(); // or Doctrine();
+$repository = new FieldRepository($storage);
 
 ```
 ### Saving
@@ -28,9 +29,9 @@ $repository-save($field);
 The criteria use Respect\Relational Convention in this case
 #### Find one
 ```php
-$repository->findOne(['id' => 1]);
+$repository->findBy(1);
 ```
 #### Find by
 ```php
-$repository->findBy(['name LIKE' => 'William']);
+$repository->findBy(['name' => 'fieldname']);
 ```
