@@ -141,5 +141,5 @@ $repository->findBy(['name' => 'field-name'], ['order by name ASC']);
 ```
 #### Find all
 ```php
-$fieldRepository->findAll();
+$repository->findAll();
 ```
