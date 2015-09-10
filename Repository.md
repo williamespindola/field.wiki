@@ -41,6 +41,8 @@ $field->setLabel('Field Name');
 
 $fieldRepository->save($field);
 ```
+> If the entity has id the save method will update
+
 #### To create or update a collection
 ```php
 use WilliamEspindola\Field\Entity\Collection;
@@ -53,6 +55,8 @@ $collection->setLabel('Collection Name');
 
 $collectionRepository->save($collection);
 ```
+> If the entity has id the save method will update
+
 #### To create or update a collection field
 ```php
 $collectionFieldRepository = new CollectionFieldRepository($storage);
@@ -63,6 +67,7 @@ $collectionField->setCollection($collectionObject);
 
 $collectionFieldRepository->save($collectionField);
 ```
+> If the entity has id the save method will update
 
 ### Finding
 #### Find one
@@ -103,6 +108,7 @@ $field = (object)([
 
 $fieldRepository-save($field);
 ```
+> If the entity has id the save method will update
 
 #### To create or update a Collection
 
@@ -116,6 +122,8 @@ $collection = (object)([
 
 $collectionRepository->save($collection);
 ```
+> If the entity has id the save method will update
+
 #### To create or update a collection field
 ```php
 $collectionFieldRepository = new CollectionFieldRepository($storage);
@@ -127,6 +135,8 @@ $collectionField = (object)([
 
 $collectionFieldRepository->save($collectionField);
 ```
+> If the entity has id the save method will update
+
 ### Finding
 The criteria use Respect\Relational Convention in this case
 
