@@ -1,8 +1,8 @@
 Today you can use [respect\relational](http://respect.li/Relational) or [doctrine/orm](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/index.html) as ORM. Just add on your composer.json the ORM that work for you.
 See the [composer.json](https://github.com/williamespindola/field/blob/master/composer.json#L29-L32) file to check the compatible versions
 
-Work with -> doctrine  
-Work with -> relational  
+[Work with doctrine](https://github.com/williamespindola/field/wiki/Repository#Work with doctrine)  
+[Work with relational](https://github.com/williamespindola/field/wiki/Repository#Work with relational)    
 
 ### Instance
 ```php
