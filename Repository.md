@@ -4,6 +4,65 @@ See the [composer.json](https://github.com/williamespindola/field/blob/master/co
 [Work with doctrine](https://github.com/williamespindola/field/wiki/Repository#Work with doctrine)  
 [Work with relational](https://github.com/williamespindola/field/wiki/Repository#Work with relational)    
 
+## Work with doctrine
+To work with Doctrine exists a couple of xml config files for the entities Collection, Field, CollectionField and Option. You can see [here](https://github.com/williamespindola/field/tree/master/config/xml).
+The connection and setup work like traditional doctrine works
+
+### Instance
+```php
+use WilliamEspindola\Field\Storage\ORM\Doctrine;
+use Doctrine\ORM\Tools\Setup;
+
+// Available repositories; 
+use WilliamEspindola\Field\Repository\FieldRepository;
+use WilliamEspindola\Field\Repository\CollectionRepository;
+use WilliamEspindola\Field\Repository\CollectionFieldRepository;
+use WilliamEspindola\Field\Repository\OptionRepository;
+
+$conn       = ['driver' => '', 'user' => '', 'dbname' =>  '', 'password' => ''];
+$configXml  = __DIR__ . "vendor/williamespindola/field/config/xml";
+$setUp      = Setup::createXMLMetadataConfiguration([$configXml], true);
+$storage    = new Doctrine($yourConnection, $setUp);
+$repository = new FieldRepository($storage);
+```
+### Saving
+To create or update a field
+```php
+use WilliamEspindola\Field\Entity\Field;
+
+$field = new Field();
+
+$field->setName('field-name');
+$field->setType('text');
+$field->setLabel('Field Name');
+
+$repository-save($field);
+```
+To create or update a collection
+```php
+use WilliamEspindola\Field\Entity\Collection;
+
+$collection = new Collection();
+
+$collection->setName('field-name');
+$collection->setType('text');
+$collection->setLabel('Field Name');
+
+$repository-save($collection);
+```
+### Finding
+The criteria use Respect\Relational Convention in this case
+#### Find one
+```php
+$repository->find(1); // by id
+```
+#### Find by
+```php
+$repository->findBy(['name' => 'fieldname']);
+```
+
+## Work with relational
+
 ### Instance
 ```php
 use WilliamEspindola\Field\Storage\ORM\RespectRelational; // for relational
