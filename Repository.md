@@ -29,7 +29,7 @@ $storage         = new Doctrine($yourConnection, $setUp);
 $fieldRepository = new FieldRepository($storage);
 ```
 ### Saving
-To create or update a field
+#### To create or update a field
 ```php
 use WilliamEspindola\Field\Entity\Field;
 
@@ -41,7 +41,7 @@ $field->setLabel('Field Name');
 
 $fieldRepository->save($field);
 ```
-To create or update a collection
+#### To create or update a collection
 ```php
 use WilliamEspindola\Field\Entity\Collection;
 
@@ -53,7 +53,7 @@ $collection->setLabel('Collection Name');
 
 $collectionRepository->save($collection);
 ```
-To create or update a collection field
+#### To create or update a collection field
 ```php
 $collectionFieldRepository = new CollectionFieldRepository($storage);
 $collectionField           = new CollectionField();
@@ -67,13 +67,16 @@ $collectionFieldRepository->save($collectionField);
 ### Finding
 #### Find one
 ```php
-$fieldRepository->find(1); // by id
+$repository->find(1); // by id
 ```
 #### Find by
 ```php
-$fieldRepository->findBy(['name' => 'field-name'], ['name' => 'ASC']);
+$repository->findBy(['name' => 'field-name'], ['name' => 'ASC']);
 ```
-
+#### Find all
+```php
+$repository->findAll();
+```
 ## Work with relational
 The connection and setup work like traditional relational works
 
@@ -88,7 +91,7 @@ $fieldRepository = new FieldRepository($storage);
 
 ```
 ### Saving
-To create or update a Field
+#### To create or update a Field
 
 ```php
 $field = (object)([
@@ -101,7 +104,7 @@ $field = (object)([
 $fieldRepository-save($field);
 ```
 
-To create or update a Collection
+#### To create or update a Collection
 
 ```php
 $collectionRepository   = new CollectionRepository($storage);
@@ -113,7 +116,7 @@ $collection = (object)([
 
 $collectionRepository->save($collection);
 ```
-To create or update a collection field
+#### To create or update a collection field
 ```php
 $collectionFieldRepository = new CollectionFieldRepository($storage);
 
@@ -135,4 +138,8 @@ $repository->find(1); // by id
 #### Find by
 ```php
 $repository->findBy(['name' => 'field-name'], ['order by name ASC']);
+```
+#### Find all
+```php
+$fieldRepository->findAll();
 ```
