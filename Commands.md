@@ -43,7 +43,7 @@ Some examples!
 creating a Field
 
 ```bash
-	create Field keywords text Keywords header 
+	create Field keywords Keywords text header 
 ```
 creating a Collection
 
