@@ -1,3 +1,4 @@
+To run field just execute `php vendor/bin/field` by combining with commands bellow
 ## Initialise 
 
 Start creating the config file to keep your database credentials, the Field will use this for the CRUD. Optionaly you can pass a custom path to create the `field.config.php` file and in the future just use `-c you/path/field.config.php` to run.
