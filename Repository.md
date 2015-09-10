@@ -94,8 +94,8 @@ To create or update a Collection
 $collectionRepository   = new CollectionRepository($storage);
 
 $collection = (object)([
-  'name' => $input->getArgument('name'),
-  'label' => $input->getArgument('label')
+  'name' => 'collection-name',
+  'label' => 'Collection name'
 ]);
 
 $collectionRepository->save($collection);
@@ -108,5 +108,5 @@ $repository->find(1); // by id
 ```
 #### Find by
 ```php
-$repository->findBy(['name' => 'fieldname'], ['order by name ASC']);
+$repository->findBy(['name' => 'field-name'], ['order by name ASC']);
 ```
