@@ -9,8 +9,8 @@ use WilliamEspindola\Field\Repository\CollectionFieldRepository;
 use WilliamEspindola\Field\Repository\OptionRepository;
 ```
 
-[Work with doctrine](https://github.com/williamespindola/field/wiki/Repository#Work with doctrine)  
-[Work with relational](https://github.com/williamespindola/field/wiki/Repository#Work with relational)    
+[Work with doctrine](https://github.com/williamespindola/field/wiki/Repository#work-with-doctrine)  
+[Work with relational](https://github.com/williamespindola/field/wiki/Repository#work-with-relational)    
 
 ## Work with doctrine
 To work with Doctrine exists a couple of xml config files for the entities Collection, Field, CollectionField and Option. You can see [here](https://github.com/williamespindola/field/tree/master/config/xml).
