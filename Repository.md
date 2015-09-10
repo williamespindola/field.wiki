@@ -1,5 +1,13 @@
 Today you can use [respect\relational](http://respect.li/Relational) or [doctrine/orm](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/index.html) as ORM. Just add on your composer.json the ORM that work for you.
-See the [composer.json](https://github.com/williamespindola/field/blob/master/composer.json#L29-L32) file to check the compatible versions
+See the [composer.json](https://github.com/williamespindola/field/blob/master/composer.json#L29-L32) file to check the compatible versions.  
+
+Available repositories
+```php
+use WilliamEspindola\Field\Repository\FieldRepository;
+use WilliamEspindola\Field\Repository\CollectionRepository;
+use WilliamEspindola\Field\Repository\CollectionFieldRepository;
+use WilliamEspindola\Field\Repository\OptionRepository;
+```
 
 [Work with doctrine](https://github.com/williamespindola/field/wiki/Repository#Work with doctrine)  
 [Work with relational](https://github.com/williamespindola/field/wiki/Repository#Work with relational)    
@@ -10,20 +18,15 @@ The connection and setup work like traditional doctrine works
 
 ### Instance
 ```php
-use WilliamEspindola\Field\Storage\ORM\Doctrine;
 use Doctrine\ORM\Tools\Setup;
-
-// Available repositories; 
+use WilliamEspindola\Field\Storage\ORM\Doctrine;
 use WilliamEspindola\Field\Repository\FieldRepository;
-use WilliamEspindola\Field\Repository\CollectionRepository;
-use WilliamEspindola\Field\Repository\CollectionFieldRepository;
-use WilliamEspindola\Field\Repository\OptionRepository;
 
-$conn       = ['driver' => '', 'user' => '', 'dbname' =>  '', 'password' => ''];
-$configXml  = __DIR__ . "vendor/williamespindola/field/config/xml";
-$setUp      = Setup::createXMLMetadataConfiguration([$configXml], true);
-$storage    = new Doctrine($yourConnection, $setUp);
-$repository = new FieldRepository($storage);
+$conn            = ['driver' => '', 'user' => '', 'dbname' =>  '', 'password' => ''];
+$configXml       = __DIR__ . "vendor/williamespindola/field/config/xml";
+$setUp           = Setup::createXMLMetadataConfiguration([$configXml], true);
+$storage         = new Doctrine($yourConnection, $setUp);
+$fieldRepository = new FieldRepository($storage);
 ```
 ### Saving
 To create or update a field
@@ -36,7 +39,7 @@ $field->setName('field-name');
 $field->setType('text');
 $field->setLabel('Field Name');
 
-$repository-save($field);
+$fieldRepository->save($field);
 ```
 To create or update a collection
 ```php
@@ -44,12 +47,12 @@ use WilliamEspindola\Field\Entity\Collection;
 
 $collection = new Collection();
 
-$collection->setName('field-name');
-$collection->setType('text');
-$collection->setLabel('Field Name');
+$collection->setName('collection-name');
+$collection->setLabel('Collection Name');
 
-$repository-save($collection);
+$collectionRepository->save($collection);
 ```
+
 ### Finding
 The criteria use Respect\Relational Convention in this case
 #### Find one
