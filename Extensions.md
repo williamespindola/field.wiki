@@ -17,21 +17,23 @@ $twig->addExtension($fieldTwigExtension);
 ### Methods
 
 #### Field Values
-Return the field value
 ```html
+@param string Name of Field  
+@return string Value of field
 {{ fieldValue('field-name') }}
 ```
 
 #### Field
-param string $name Name of field  
-return array Field Object
 ```html
+@param string $name Name of field  
+@return array Field [Object](https://github.com/williamespindola/field/wiki/Extensions#field-object)
 {{ field('field-name') }}
 ```
 
 #### Field Options
-Return the field array ['id' => '', 'name' => '', 'type' => '', 'value' => '', 'label' => '']
 ```html
+@param $name Name of Field
+@return array Field [Object](https://github.com/williamespindola/field/wiki/Extensions#field-object) with your options
 {{ optionsOfField('field-name') }}
 ```
 
