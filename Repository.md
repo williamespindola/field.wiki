@@ -45,7 +45,8 @@ To create or update a collection
 ```php
 use WilliamEspindola\Field\Entity\Collection;
 
-$collection = new Collection();
+$collectionRepository   = new CollectionRepository($storage);
+$collection             = new Collection();
 
 $collection->setName('collection-name');
 $collection->setLabel('Collection Name');
@@ -54,45 +55,50 @@ $collectionRepository->save($collection);
 ```
 
 ### Finding
-The criteria use Respect\Relational Convention in this case
 #### Find one
 ```php
-$repository->find(1); // by id
+$fieldRepository->find(1); // by id
 ```
 #### Find by
 ```php
-$repository->findBy(['name' => 'fieldname']);
+$fieldRepository->findBy(['name' => 'field-name'], ['name' => 'ASC']);
 ```
 
 ## Work with relational
+The connection and setup work like traditional relational works
 
 ### Instance
 ```php
-use WilliamEspindola\Field\Storage\ORM\RespectRelational; // for relational
-use WilliamEspindola\Field\Storage\ORM\Doctrine; // for doctrine
+use Respect\Relational\Mapper;
+use WilliamEspindola\Field\Storage\ORM\RespectRelational;
 
-// Available repositories; 
-use WilliamEspindola\Field\Repository\FieldRepository;
-use WilliamEspindola\Field\Repository\CollectionRepository;
-use WilliamEspindola\Field\Repository\CollectionFieldRepository;
-use WilliamEspindola\Field\Repository\OptionRepository;
-
-$storage = new RespectRelational(/* mapper instance */); // or Doctrine(connection, setup);
-$repository = new FieldRepository($storage);
+$mapper          = new Mapper(new PDO(/* string connection */));
+$storage         = new RespectRelational($mapper);
+$fieldRepository = new FieldRepository($storage);
 
 ```
 ### Saving
-To create or update 
+To create or update a Field
 ```php
-use WilliamEspindola\Field\Entity\Field;
+$field = (object)([
+  'id' => null,  // set the id to update
+  'name' => 'field-name',
+  'type' => 'text',
+  'label' => 'Field Name'
+]);
 
-$field = new Field();
+$fieldRepository-save($field);
+```
+To create or update a Collection
+```
+$collectionRepository   = new CollectionRepository($storage);
 
-$field->setName('field-name');
-$field->setType('text');
-$field->setLabel('Field Name');
+$collection = (object)([
+  'name' => $input->getArgument('name'),
+  'label' => $input->getArgument('label')
+]);
 
-$repository-save($field);
+$collectionRepository->save($collection);
 ```
 ### Finding
 The criteria use Respect\Relational Convention in this case
@@ -102,5 +108,5 @@ $repository->find(1); // by id
 ```
 #### Find by
 ```php
-$repository->findBy(['name' => 'fieldname']);
+$repository->findBy(['name' => 'fieldname'], ['order by name ASC']);
 ```
