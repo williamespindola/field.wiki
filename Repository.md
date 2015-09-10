@@ -79,6 +79,7 @@ $fieldRepository = new FieldRepository($storage);
 ```
 ### Saving
 To create or update a Field
+
 ```php
 $field = (object)([
   'id' => null,  // set the id to update
@@ -89,8 +90,10 @@ $field = (object)([
 
 $fieldRepository-save($field);
 ```
+
 To create or update a Collection
-```
+
+```php
 $collectionRepository   = new CollectionRepository($storage);
 
 $collection = (object)([
@@ -100,9 +103,12 @@ $collection = (object)([
 
 $collectionRepository->save($collection);
 ```
+
 ### Finding
 The criteria use Respect\Relational Convention in this case
+
 #### Find one
+
 ```php
 $repository->find(1); // by id
 ```
