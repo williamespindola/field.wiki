@@ -32,10 +32,32 @@ $fields = $query->getResult();
 ```
 
 ## Relational
+
 ```php
 use Respect\Relational\Mapper;
 use WilliamEspindola\Field\Storage\ORM\RespectRelational;
 
 $mapper          = new Mapper(new PDO(/* string connection */));
 $storage         = new RespectRelational($mapper);
+```
+
+Mepper work with fluid interface, so if you are using it you just need it and work like this:
+
+```php
+$fields = $mapper->field[$id]->fetch();
+$allFields = $mapper->field->fetchAll();
+```
+
+### Repository
+But if you want the repository of field directly you can work like this
+
+```php
+$storage->setRepository('WilliamEspindola\Field\Entity\Field');
+$repository = $this->getRepository();
+
+// Then you can work with native method of Relational
+$repository[$id]->find($id);
+// the same example using concret instead fluid 
+$repository->setCondition(['id' => $id]);
+$repository->find($id);
 ```
