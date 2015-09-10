@@ -11,10 +11,24 @@ $setUp           = Setup::createXMLMetadataConfiguration([$configXml], true);
 $storage         = new Doctrine($yourConnection, $setUp);
 ```
 
+### Repository
+```php
+$storage->setRepository('WilliamEspindola\Field\Entity\Field');
+$repository = $this->getRepository();
+
+// Then you can work with native method os Doctrine
+$repository->find($id);
+```
 ### EntityManager
 The `getMapper` method give you the [EntityManager](http://www.doctrine-project.org/api/orm/2.0/class-Doctrine.ORM.EntityManager.html) central access point to ORM functionality
 ```php
 $entityManager = $storage->getMapper();
+
+// example native find doctrine method
+$field = $entityManager->find('WilliamEspindola\Field\Entity\Field', $id);
+// example native query doctrine method
+$query = $entityManager->createQuery('SELECT f FROM WilliamEspindola\Field\Entity\Field f WHERE f.id > 10');
+$fields = $query->getResult();
 ```
 
 ## Relational
