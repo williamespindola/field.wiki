@@ -39,13 +39,13 @@ Arguments:
 
 Some examples!  
 
-creating a Field
-
-```bash
-	create Field keywords Keywords text header 
-```
 creating a Collection
 
 ```bash
-	create Collection header Header
+php vendor/bin/field create Collection header Header
+```
+creating a Field
+
+```bash
+php vendor/bin/field create Field keywords Keywords text header 
 ```
