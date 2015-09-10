@@ -53,6 +53,16 @@ $collection->setLabel('Collection Name');
 
 $collectionRepository->save($collection);
 ```
+To create or update a collection field
+```php
+$collectionFieldRepository = new CollectionFieldRepository($storage);
+$collectionField           = new CollectionField();
+
+$collectionField->setField($fieldObject);
+$collectionField->setCollection($collectionObject);
+
+$collectionFieldRepository->save($collectionField);
+```
 
 ### Finding
 #### Find one
@@ -103,7 +113,17 @@ $collection = (object)([
 
 $collectionRepository->save($collection);
 ```
+To create or update a collection field
+```php
+$collectionFieldRepository = new CollectionFieldRepository($storage);
 
+$collectionField = (object)([
+  'field_id' => $fieldObject,
+  'collection_id' => $collectionObject
+]);
+
+$collectionFieldRepository->save($collectionField);
+```
 ### Finding
 The criteria use Respect\Relational Convention in this case
 
