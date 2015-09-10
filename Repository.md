@@ -6,9 +6,13 @@ See the [composer.json](https://github.com/williamespindola/field/blob/master/co
 use WilliamEspindola\Field\Storage\ORM\RespectRelational; // for relational
 use WilliamEspindola\Field\Storage\ORM\Doctrine; // for doctrine
 
+// Available repositories; 
 use WilliamEspindola\Field\Repository\FieldRepository;
+use WilliamEspindola\Field\Repository\CollectionRepository;
+use WilliamEspindola\Field\Repository\CollectionFieldRepository;
+use WilliamEspindola\Field\Repository\OptionRepository;
 
-$storage = new RespectRelational(); // or Doctrine();
+$storage = new RespectRelational(/* mapper instance */); // or Doctrine(connection, setup);
 $repository = new FieldRepository($storage);
 
 ```
