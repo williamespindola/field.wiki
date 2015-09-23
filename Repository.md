@@ -59,7 +59,7 @@ $collectionRepository->save($collection);
 ```
 > If the entity has id the save method will update
 
-#### To create or update a collection field
+#### To create or update a language
 ```php
 $languageRepository = new LanguageRepository($storage);
 $language           = new Language();
@@ -128,7 +128,7 @@ $collectionRepository->save($collection);
 ```
 > If the entity has id the save method will update
 
-#### To create or update a collection field
+#### To create or update a language
 ```php
 $languageRepository = new LanguageRepository($storage);
 
