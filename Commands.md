@@ -27,25 +27,45 @@ With the create command you can create Fields and Collections.
 
 ```bash
 Usage:
-  create [options] [--] <Field|Collection> <name> <label> [<type>] [<collection>]
+  create [options] [--] <Field|Collection|Language|Option> <name> <label> [<type>] [<collection>]
 
 Arguments:
-  Field|Collection                   Field or Collection
-  name                               The name is the identify of our Field or your Collection
-  label                              The Label for the presentation of your Field or Collection
+  Field|Collection|Language|Option   Field, Collection, Language or Option
+  name                               The name is the identify of our registry
+  label                              The Label for the presentation of your registry
+  language                           The Language of registry. Required when create Field and Collections
   type                               The type of field (only field has types)
   collection                         The collection name of field new field
 ```
 
 Some examples!  
 
+creating a Language
+
+```bash
+php vendor/bin/field create Language en_EN English
+```
 creating a Collection
 
 ```bash
-php vendor/bin/field create Collection header Header
+php vendor/bin/field create Collection header Header en_EN
 ```
 creating a Field
 
 ```bash
-php vendor/bin/field create Field keywords Keywords text header 
+php vendor/bin/field create Field meta-keys Metakeys en_EN text header  
+```
+
+creating a Field without collection
+
+```bash
+php vendor/bin/field create Field about "About text" en_EN html  
+```
+creating Options
+> you need to create a field for your option
+
+```bash
+php vendor/bin/field create Field contact Contact en_EN text
+php vendor/bin/field create Option Girl contact en_EN
+php vendor/bin/field create Option Boy contact en_EN 
 ```
