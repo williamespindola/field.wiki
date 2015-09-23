@@ -105,7 +105,8 @@ $field = (object)([
   'id' => null,  // set the id to update
   'name' => 'field-name',
   'type' => 'text',
-  'label' => 'Field Name'
+  'label' => 'Field Name',
+  'language_id' => '1' // id of language
 ]);
 
 $fieldRepository-save($field);
@@ -119,7 +120,8 @@ $collectionRepository   = new CollectionRepository($storage);
 
 $collection = (object)([
   'name' => 'collection-name',
-  'label' => 'Collection name'
+  'label' => 'Collection name',
+  'language_id' => '1' // id of language
 ]);
 
 $collectionRepository->save($collection);
