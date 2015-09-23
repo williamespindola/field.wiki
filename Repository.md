@@ -5,7 +5,7 @@ Available repositories
 ```php
 use WilliamEspindola\Field\Repository\FieldRepository;
 use WilliamEspindola\Field\Repository\CollectionRepository;
-use WilliamEspindola\Field\Repository\CollectionFieldRepository;
+use WilliamEspindola\Field\Repository\LanguageRepository;
 use WilliamEspindola\Field\Repository\OptionRepository;
 ```
 
@@ -33,11 +33,12 @@ $fieldRepository = new FieldRepository($storage);
 ```php
 use WilliamEspindola\Field\Entity\Field;
 
-$field = new Field();
+$field             = new Field();
 
 $field->setName('field-name');
 $field->setType('text');
 $field->setLabel('Field Name');
+$field->setLanguage($languageEntity);
 
 $fieldRepository->save($field);
 ```
@@ -52,6 +53,7 @@ $collection             = new Collection();
 
 $collection->setName('collection-name');
 $collection->setLabel('Collection Name');
+$collection->setLanguage($languageEntity);
 
 $collectionRepository->save($collection);
 ```
@@ -59,13 +61,13 @@ $collectionRepository->save($collection);
 
 #### To create or update a collection field
 ```php
-$collectionFieldRepository = new CollectionFieldRepository($storage);
-$collectionField           = new CollectionField();
+$languageRepository = new LanguageRepository($storage);
+$language           = new Language();
 
-$collectionField->setField($fieldObject);
-$collectionField->setCollection($collectionObject);
+$language->setName('pt_BR');
+$language->setLabel("Português Brasileiro");
 
-$collectionFieldRepository->save($collectionField);
+$languageRepository->save($language);
 ```
 > If the entity has id the save method will update
 
@@ -126,14 +128,14 @@ $collectionRepository->save($collection);
 
 #### To create or update a collection field
 ```php
-$collectionFieldRepository = new CollectionFieldRepository($storage);
+$languageRepository = new LanguageRepository($storage);
 
-$collectionField = (object)([
-  'field_id' => $fieldObject,
-  'collection_id' => $collectionObject
+$language = (object)([
+  'name' => 'pt_BR',
+  'label' => 'Português Brasileiro'
 ]);
 
-$collectionFieldRepository->save($collectionField);
+$languageRepository->save($language);
 ```
 > If the entity has id the save method will update
 
